@@ -1,0 +1,175 @@
+﻿
+@model List<LibraryManagementSystems.Models.Book>
+
+@{
+    ViewBag.Title = "Library Books";
+}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@if (TempData["msg"] != null)
+{
+    <script>
+        Swal.fire({
+            title: "Success!",
+            text: "@TempData["msg"]",
+            icon: "success",
+            confirmButtonColor: "#3085d6"
+        });
+    </script>
+}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: #e0e0e0;
+    }
+
+    .center-page {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        width: 360px;
+        padding: 30px;
+        background: rgba(0, 0, 0, 0.6);
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.8);
+        text-align: center;
+    }
+
+    .wide {
+        width: 90%;
+        margin: 40px auto;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        color: #ffffff;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: none;
+        background: rgba(255,255,255,0.1);
+        color: #fff;
+        outline: none;
+    }
+
+        input::placeholder {
+            color: #bbb;
+        }
+
+    button, .btn {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(45deg, #ff416c, #ff4b2b);
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.3s;
+    }
+
+        button:hover, .btn:hover {
+            transform: scale(1.05);
+        }
+
+    table {
+        width: 100%;
+        margin-top: 20px;
+        border-collapse: collapse;
+        color: #fff;
+    }
+
+    th, td {
+        padding: 10px;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+        text-align: center;
+    }
+
+    th {
+        background: rgba(255,255,255,0.1);
+    }
+
+    tr:hover {
+        background: rgba(255,255,255,0.05);
+    }
+
+    .action {
+        padding: 6px 10px;
+        border-radius: 5px;
+        text-decoration: none;
+        color: white;
+        margin: 2px;
+        font-size: 13px;
+    }
+
+    .issue {
+        background: #28a745;
+    }
+
+    .return {
+        background: #ffc107;
+        color: black;
+    }
+
+    .link {
+        margin-top: 15px;
+        display: block;
+        color: #ccc;
+        text-decoration: none;
+    }
+
+        .link:hover {
+            color: #fff;
+        }
+</style>
+
+<div class="container wide">
+    <h2>📚 Books</h2>
+
+    <a href="@Url.Action("Create","Library")" class="btn">➕ Add Book</a>
+
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Action</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Author</td>
+                <td>@item.Category</td>
+                <td>@item.Quantity</td>
+
+                <td>
+                    @Html.ActionLink("Issue", "Issue", "Library",
+                        new { bookId = item.BookId },
+                        new { @class = "action issue" })
+
+                    @Html.ActionLink("Return", "Return", "Library",
+                        new { bookId = item.BookId },
+                        new { @class = "action return" })
+                </td>
+            </tr>
+        }
+    </table>
+</div>
